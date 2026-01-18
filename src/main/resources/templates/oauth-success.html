@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Successful</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+        h1 {
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .credentials {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin: 20px 0;
+        }
+        .credentials h3 {
+            color: #333;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .credential-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .credential-row:last-child {
+            border-bottom: none;
+        }
+        .credential-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .credential-value {
+            font-family: monospace;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <h1>Authentication Successful!</h1>
+        <p>Your Microsoft account has been linked successfully.</p>
+
+        <div class="credentials">
+            <h3>Your Session</h3>
+            <div class="credential-row">
+                <span class="credential-label">Username</span>
+                <span class="credential-value" th:text="${username}">Player</span>
+            </div>
+            <div class="credential-row">
+                <span class="credential-label">Player Name</span>
+                <span class="credential-value" th:text="${playerName}">Steve</span>
+            </div>
+            <div class="credential-row">
+                <span class="credential-label">Access Token</span>
+                <span class="credential-value" th:text="${accessToken}">token...</span>
+            </div>
+            <div class="credential-row">
+                <span class="credential-label">Client Token</span>
+                <span class="credential-value" th:text="${clientToken}">client...</span>
+            </div>
+        </div>
+
+        <div class="note">
+            You can now close this window and use your Minecraft launcher to connect to servers.
+        </div>
+    </div>
+</body>
+</html>

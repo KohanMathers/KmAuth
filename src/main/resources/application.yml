@@ -1,0 +1,90 @@
+spring:
+  application:
+    name: KmAuth
+
+  # Database Configuration
+  datasource:
+    # H2 (default for development)
+    url: jdbc:h2:file:./data/kmauth;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+    # PostgreSQL (uncomment for production)
+    # url: jdbc:postgresql://localhost:5432/kmauth
+    # driver-class-name: org.postgresql.Driver
+    # username: kmauth
+    # password: your_password
+
+    # MySQL (alternative)
+    # url: jdbc:mysql://localhost:3306/kmauth?useSSL=false&serverTimezone=UTC
+    # driver-class-name: com.mysql.cj.jdbc.Driver
+    # username: kmauth
+    # password: your_password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+        # For PostgreSQL: org.hibernate.dialect.PostgreSQLDialect
+        # For MySQL: org.hibernate.dialect.MySQLDialect
+
+  # H2 Console (development only)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Thymeleaf
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+server:
+  port: 8080
+
+# KmAuth Configuration
+kmauth:
+  server-name: KmAuth Server
+  base-url: http://localhost:8080
+
+  # Registration settings
+  require-invite: false
+  allow-microsoft-auth: true
+  allow-password-auth: true
+
+  # Token settings
+  token-validity-hours: 720  # 30 days
+  session-validity-seconds: 30
+
+  # Default textures (optional)
+  # default-skin-url: http://localhost:8080/textures/default-skin.png
+  # default-cape-url: http://localhost:8080/textures/default-cape.png
+
+  # Texture signing (optional - for signed textures)
+  signing:
+    # private-key-path: /path/to/private.pem
+    # public-key-path: /path/to/public.pem
+
+  # Microsoft OAuth (required for Microsoft authentication)
+  microsoft:
+    client-id: ${MICROSOFT_CLIENT_ID:}
+    client-secret: ${MICROSOFT_CLIENT_SECRET:}
+    redirect-uri: ${MICROSOFT_REDIRECT_URI:http://localhost:8080/oauth/microsoft/callback}
+
+  # Rate limiting
+  rate-limit:
+    auth-requests-per-minute: 10
+    session-requests-per-minute: 60
+
+# Logging
+logging:
+  level:
+    me.kmathers.kmauth: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
